@@ -81,12 +81,19 @@ class MainController extends Controller
 
         // get invoices
         $invoices = auth()->user()->invoices();
-        if(count($invoices) > 0){
-            $invoices = auth()->user()->invoices()->first();
-            dd($invoices);
-        }
+        $data['invoices'] = $invoices;
 
         return view('dashboard',$data);
+    }
+
+    public function invoiceDownload($id)
+    {
+        // return auth()->user()->downloadInvoice($id);
+
+        return auth()->user()->downloadInvoice($id,[
+            'vendor' => 'Minha Empresa',
+            'product' => 'Laravel cashier plano subscripto'
+        ]);
     }
 
 }

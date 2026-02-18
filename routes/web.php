@@ -25,6 +25,6 @@ Route::middleware([isUser::class])->group(function () {
     Route::middleware([hasSubscription::class])->group(function () {
         Route::get('/subscription/success', [MainController::class, 'subscriptionSuccess'])->name('subscription.success');
         Route::get('/dashboard', [MainController::class, 'dashboard'])->name('dashboard');
-
+        Route::get('/invoices/{id}', [MainController::class, 'invoiceDownload'])->name('invoice.download');
     });
 });
