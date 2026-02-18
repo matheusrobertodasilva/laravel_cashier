@@ -70,7 +70,23 @@ class MainController extends Controller
 
     public function dashboard()
     {
-        return view('dashboard');
+        $data = [];
+
+        // check the expiration of subscription
+        $timestamp = auth()->user()->subscription(env('STRIPE_PRODUCT_ID'))
+            ->asStripeSubscription()
+            ->current_period_end;
+
+        $data['subscription_end'] = date('d/m/Y H:i:s', $timestamp);
+
+        // get invoices
+        $invoices = auth()->user()->invoices();
+        if(count($invoices) > 0){
+            $invoices = auth()->user()->invoices()->first();
+            dd($invoices);
+        }
+
+        return view('dashboard',$data);
     }
 
 }

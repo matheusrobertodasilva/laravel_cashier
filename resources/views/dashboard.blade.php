@@ -23,5 +23,11 @@
         <p class="display-6">Dashboard!</p>
     </div>
 
+    <hr>
+
+    <div class="container">
+        <p>Sua subscrição termina em: <strong>{{ $subscription_end}}</strong></p>
+    </div>
+
 </body>
 </html>
