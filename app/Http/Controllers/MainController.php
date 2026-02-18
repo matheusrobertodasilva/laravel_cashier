@@ -55,4 +55,5 @@ class MainController extends Controller
         echo "Product ID: " . $data[0] . "<br>";
         echo "price ID: " . $data[1] . "<br>";
     }
+    
 }
